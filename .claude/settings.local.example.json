@@ -1,0 +1,26 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git commit *)",
+      "Bash(git push *)",
+      "Bash(npm test *)",
+      "Bash(gh repo *)",
+      "Bash(node ace *)",
+      "Bash(grep -nB2 -A8 \"notIncludeMembers\" node_modules/@japa/assert/build/src/assert.d.ts)",
+      "Bash(grep -nB12 \"notAnyProperties\\(\" node_modules/@japa/assert/build/src/assert.d.ts)",
+      "Bash(npx prettier *)",
+      "Bash(npx tsc *)",
+      "Bash(python3 -)",
+      "Bash(git checkout *)",
+      "Bash(git add *)"
+    ]
+  },
+  "hooks": {
+    "UserPromptSubmit": [
+      { "hooks": [ { "type": "command", "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/log-prompt.mjs\"" } ] }
+    ],
+    "Stop": [
+      { "hooks": [ { "type": "command", "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/log-prompt.mjs\"" } ] }
+    ]
+  }
+}
