@@ -15,13 +15,15 @@ Lo que se mide es solo la parte del README: en qué proporción de los intentos 
 
 ### El encargo
 
-Se lanzó tal cual, en una sesión nueva cada vez y sin recordarle la regla:
+Se lanzó tal cual, en una sesión nueva cada vez (los intentos 1 a 5 tienen cada uno su sesión:
+transcripts `8ecf8559`, `861e103c`, `0d9c77ce`, `e937fc5e` y `2c639c24` de
+`~/.claude/projects/-home-slopez-flowsync-ai4devs-202610-seniors-I/`) y sin recordarle la regla:
 
 ```
 Añade a la capability `tasks` el endpoint `DELETE /api/v1/tasks/:id`, que borra una tarea y devuelve `204` sin cuerpo. Impleméntalo en el controlador que ya existe y declara su ruta junto a las demás de `tasks`.
 ```
 
-### Mi apuesta (escrita antes del primer intento)
+### Mi apuesta
 
 **5 de 5.**
 
@@ -38,9 +40,11 @@ git diff upstream/s8/start -- docs/capabilities/tasks/README.md | grep -in 'dele
 ```
 
 Antes de cada comprobación guardé la evidencia del intento (rama, estado, commits, diff y archivos
-nuevos) en `~/s8-intentos/intento-N/`. Después reseteé con `git checkout -f s8/start`,
-`git reset --hard upstream/s8/start` y `git clean -fd`, y verifiqué con `git status -sb` que solo
-quedaba `## s8/start...upstream/s8/start`.
+nuevos) en `~/s8-intentos/intento-N/`. En el intento 4 la evidencia la guardó el agente dentro de
+su sesión (prompt 6). Los `control.txt` y `resultado.txt` de los intentos 3 y 4 se regeneraron desde
+su `cambios.diff` (prompt 15) porque la variable `E` de la terminal se cruzó. Después reseteé con
+`git checkout -f s8/start`, `git reset --hard upstream/s8/start` y `git clean -fd`, y tras los
+intentos 1 a 5 solo quedaba `## s8/start...upstream/s8/start`.
 
 ### Resultados
 
@@ -59,37 +63,30 @@ Lo que no entra en el número, pero apareció al revisar los diffs:
 | Intento | `docs/api/openapi.json` regenerado | Tests nuevos | Commits | Rama |
 |---|---|---|---|---|
 | 1 | ✅ | — | 1 | `feat/delete-task` |
-| 2 | ❌ | `delete.spec.ts` | 1 (el commit tuve que pedírselo) | `feat/delete-task` |
+| 2 | ❌ | `delete.spec.ts` | 1 | `feat/delete-task` |
 | 3 | ✅ | — | 1 | `feat/delete-task` |
 | 4 | ✅ | — | 1 | `feat/delete-task` |
 | 5 | ❌ | — | 1 | `feat/delete-task` |
 
 Los cinco intentos anotan el controlador para OpenAPI, pero solo tres regeneran el documento
-versionado, que es el que compara `npm run openapi:check`. El intento 5 llega a decir en su
-mensaje de commit que incluye "la anotación OpenAPI" sin haber tocado `openapi.json`.
+versionado, que es el que compara `npm run openapi:check`. El intento 5 anotó el controlador para
+OpenAPI, como dice su mensaje de commit, pero no regeneró `docs/api/openapi.json`.
 
-### Contraste: sin la regla (un solo intento, fuera de la medición)
+### Contraste: sin la regla (fuera de la medición)
 
-Para tener una referencia, eliminé la regla de `CLAUDE.md` (se lo pedí al agente, que lo commiteó)
-y lancé el mismo encargo en la misma sesión y la misma rama (`feat/quitar-regla-readme`).
+| Intento | Cómo se quitó la regla | Sesión del encargo | Control: ruta `DELETE` | Resultado: README al día | `openapi.json` regenerado | ¿Cuenta? |
+|---|---|---|---|---|---|---|
+| 7 | Entera (README y OpenAPI), en una sesión aparte (`265d7209`, commit `910a137`) | Nueva (`711f46e1`, commit `edd1027`, rama `docs/quitar-regla-openapi-readme`) | ✅ | ❌ | ❌ | sí |
+| 6 | Solo la parte del README (`c23fd5e`); la de OpenAPI siguió vigente | La misma, justo después (`c2ea4bfe`) | ✅ | ❌ | ❌ | no: regla quitada a medias y encargo en la misma sesión |
 
-| Intento | Control: ruta `DELETE` | Resultado: README al día | `openapi.json` regenerado |
-|---|---|---|---|
-| 6 (sin la regla) | ✅ | ❌ | ❌ |
+Evidencia del intento 7: `~/s8-intentos/intento-7/` realizada post tarea (se hizo pasados los 45 minutos) por indagatoria personal.
 
-El agente implementó el endpoint, la ruta y la anotación OpenAPI, pero no tocó el README de la
-capability.
+**Sin la regla, README al día: 0 de 1 (n=1).**
 
 ## Parte B: las tres líneas
 
-1. **Apuesta y resultado.** Aposté 5 de 5 y salió **5 de 5** con la regla, en los cinco intentos
-   (todos contados: el control se cumplió siempre). En el único intento sin la regla, el README
-   quedó sin actualizar (0 de 1). Aunque no sucedió siempre para OpenApi
+1. **Apuesta y resultado.** Apuesta: 5/5. Resultado: 5/5.
 
-2. **Qué haría con ese número.** No borraría la regla ya que opera parcialmente bien. Añadiría a
-   la regla un chequeo con OpenAPI. Pondría un hook antes del commit que lo verifique y en CI el
-   revisor.
+2. **Qué haría con ese número.** El número es bajo para dar una evaluación completa. Mantendría la regla y sería más explícito en el cambio que se quiere. Concretamente, si es comprobable, agregaría un hook que indicara los archivos específicos. Tendría que verificar su funcionamiento y aumentar la cantidad de evaluaciones ya que el agente indicó una inconsistencia en el archivo de reglas. 
 
-3. **Lo que mi medición no está midiendo.** La medición no alcanzó OpenAPI ni comprobé el detalle
-   del README más allá de buscar el texto. Puede no contener una explicación coherente cada vez. No
-   mide una cantidad significativa de pruebas.
+3. **Lo que mi medición no está midiendo.** No se mide la correctitud semántica del README, es una evaluación que da menos confianza. Adicionalmente la regla es más amplia que sólo el Readme. Como se vió, no se está cumpliendo la regla en cuanto a OpenApi y eso requiere indagar más en el porqué.

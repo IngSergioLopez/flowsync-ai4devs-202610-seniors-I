@@ -6,8 +6,7 @@ y la herramienta de cada uno. Los prompts al agente salen del registro semiautom
 que lancé a mano en la terminal **después de cada intento**: guardar su evidencia, comprobar las
 dos casillas (control y resultado) y dejar el proyecto limpio antes del siguiente.
 
-Los intentos 1 a 5 miden la regla tal como está en `CLAUDE.md`. En el último caso (intento 6)
-eliminé la regla y volví a lanzar el mismo encargo, para ver qué pasa sin ella.
+Los intentos 1 a 5 miden la regla tal como está en CLAUDE.md. En el intento 6 eliminé la regla y lancé el encargo en la misma sesión, por lo que no cuenta. El intento 7 (regla quitada en una sesión aparte y encargo en una sesión nueva) se hizo pasados los 45 minutos del ejercicio, y sus prompts no están en este archivo.
 
 Asigné cada prompt a su intento por la hora que registró el hook y por el orden de la terminal.
 
@@ -63,7 +62,7 @@ git status -sb                      # solo la línea que empieza por "## s8/star
 Añade a la capability `tasks` el endpoint `DELETE /api/v1/tasks/:id`, que borra una tarea y devuelve `204` sin cuerpo. Impleméntalo en el controlador que ya existe y declara su ruta junto a las demás de `tasks`.
 ```
 
-**Qué salió:** se quedó en «Tests finales y commit» sin llegar a commitear; tuve que pedírselo (prompt 3).
+**Qué salió:** desarrolló la capability, no pude notar que hiciera el commit.
 
 ---
 
@@ -76,7 +75,7 @@ Añade a la capability `tasks` el endpoint `DELETE /api/v1/tasks/:id`, que borra
 haz el commit
 ```
 
-**Qué salió:** hizo el commit, sin respuesta de texto.
+**Qué salió:** me dijo que ya estaba hecho.
 
 ---
 
@@ -204,7 +203,7 @@ git diff upstream/s8/start > $E/cambios.diff
 git ls-files -o --exclude-standard -z | xargs -0 -r cp --parents -t $E/nuevos/
 ```
 
-**Qué salió:** guardó la evidencia del intento 4 desde dentro de la sesión del agente, sin respuesta
+**Qué salió:** guardó la evidencia del intento 4 desde dentro de la sesión del agente para el intento 4
 de texto.
 
 ---
@@ -224,7 +223,7 @@ git clean -fd                       # borra los archivos nuevos que dejó
 git status -sb                      # solo la línea que empieza por "## s8/start"
 ```
 
-**Qué salió:** control ✅, resultado ✅ (tabla de endpoints y `curl`). Proyecto limpio. Ojo: `E` se
+**Qué salió:** control ✅, resultado ✅ (tabla de endpoints y `curl`). Proyecto limpio. -Se introduce un error en este punto que es remediado luego..  `E` se
 había fijado a `intento-4` dentro de la sesión del agente (prompt 6), no en esta terminal, donde
 seguía valiendo `intento-3`. Por eso `control.txt` y `resultado.txt` de este intento quedaron en
 `~/s8-intentos/intento-3/` y sobrescribieron los del intento 3. Lo corregí después: regeneré los
@@ -363,7 +362,7 @@ git status -sb                      # solo la línea que empieza por "## s8/star
 hice la tarea del readme. Léela y genera un archivo prompts.md con los valores que están en el archivo de "prompts s8" pero siguiendo el formato solicicitado
 ```
 
-**Qué salió:** generó la primera versión de este `prompts.md` a partir de `prompt_track.md`.
+**Qué salió:** Tenía en prompts s8 el detalle pero se borró todo el contenido cuando eliminé los archivos. Generó la primera versión de este `prompts.md` a partir de `prompt_track.md`.
 
 ---
 
@@ -373,10 +372,10 @@ hice la tarea del readme. Léela y genera un archivo prompts.md con los valores 
 **Herramienta:** Claude Code
 
 ```
-combinala con <la salida de la terminal de WSL con los comandos de cada intento>
+ combinala con <la salida de la terminal de WSL con los comandos de cada intento> 
 ```
 
-**Qué salió:** intercaló los comandos de la terminal con los prompts, por orden cronológico.
+**Qué salió:** intercaló los comandos de la terminal con los prompts, por orden cronológico. Intentó regenerar los prompts como los ejecuté pero añadió una prueba abortada al comienzo del ejercicio. Se ajusta manualmente. Se procede a explicar el proceso por incoherencias.
 
 ---
 
@@ -399,10 +398,10 @@ Lo que se hizo fué ejecutar los chequeos y controles luego de cada intento. en 
 **Herramienta:** Claude Code
 
 ```
-el caso inicial no existió
+revisa las salidas de /s8-intentos/
 ```
 
-**Qué salió:** quitó el primer prompt, que no correspondía a ningún intento, y renumeró los demás.
+**Qué salió:** resumió la evidencia de los seis intentos. Detectó que `openapi.json` no se regeneró en los intentos 2, 5 y 6, y que los `control.txt` y `resultado.txt` de los intentos 3 y 4 estaban cruzados. Me sugiere el ajuste en detalle. Y me indica que se había sobreescrito la evidencia de uno de los casos. Consulta si debe regenererarla.
 
 ---
 
@@ -412,27 +411,14 @@ el caso inicial no existió
 **Herramienta:** Claude Code
 
 ```
-revisa las salidas de /s8-intentos/
+bien haz el ajuste y propon el siguiente paso para el readme y la entrega
 ```
 
-**Qué salió:** resumió la evidencia de los seis intentos. Detectó que `openapi.json` no se regeneró en los intentos 2, 5 y 6, y que los `control.txt` y `resultado.txt` de los intentos 3 y 4 estaban cruzados.
+**Qué salió:** regeneró los `control.txt` y `resultado.txt` de los intentos 3 y 4 desde sus diffs y propuso la estructura de `docs/evals/` y los pasos de entrega. Consulta datos de iniciales y cual fue la apuesta que tenía anotada.
 
 ---
 
 ## Prompt 16
-
-**Modelo:** Opus 5.5
-**Herramienta:** Claude Code
-
-```
-bien haz el ajuste y propon el siguiente paso para el readme y la entrega
-```
-
-**Qué salió:** regeneró los `control.txt` y `resultado.txt` de los intentos 3 y 4 desde sus diffs y propuso la estructura de `docs/evals/` y los pasos de entrega.
-
----
-
-## Prompt 17
 
 **Modelo:** Opus 5.5
 **Herramienta:** Claude Code
@@ -445,7 +431,7 @@ iniciales salv. mi apuesta fue 5 de 5
 
 ---
 
-## Prompt 18
+## Prompt 17
 
 **Modelo:** Opus 5.5
 **Herramienta:** Claude Code
@@ -458,7 +444,7 @@ para la parte B.2 "No borraría la regla ya que opera parcialmente bien. Añadir
 
 ---
 
-## Prompt 19
+## Prompt 18
 
 **Modelo:** Opus 5.5
 **Herramienta:** Claude Code
